@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\PageView;
 use App\Models\Project;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -44,4 +45,12 @@ it('ouvre la grille sans projet actif', function () {
     $this->get('/portfolio')
         ->assertOk()
         ->assertSee('data-active-project=""', false);
+});
+
+it('rattache la page vue au projet visité', function () {
+    $project = Project::create(['title' => 'Pochette Schlag']);
+
+    $this->get("/portfolio/{$project->slug}")->assertOk();
+
+    expect(PageView::sole()->viewable->is($project))->toBeTrue();
 });

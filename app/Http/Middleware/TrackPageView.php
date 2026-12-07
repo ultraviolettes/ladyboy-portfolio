@@ -44,7 +44,7 @@ class TrackPageView
 
         // Si on visite un projet, associer la vue au projet
         $route = $request->route();
-        if ($route && $route->getName() === 'portfolio.show') {
+        if ($route && $route->getName() === 'portfolio.project') {
             $project = $route->parameter('project');
             if ($project) {
                 $data['viewable_type'] = $project::class;

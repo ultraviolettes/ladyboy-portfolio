@@ -25,6 +25,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Livewire plafonne à 12 Mo par défaut : on aligne sur le maxSize de ProjectResource
+        config(['livewire.temporary_file_upload.rules' => ['required', 'file', 'max:102400']]);
+
         // Stocke les dimensions des images à l'upload pour réserver l'espace
         // côté front (lazy-load sans casser la mesure du scroll).
         Event::listen(MediaHasBeenAddedEvent::class, function (MediaHasBeenAddedEvent $event): void {
