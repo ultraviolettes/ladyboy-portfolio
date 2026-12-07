@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Support\MediaDimensions;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\NodePackageManager;
+use Illuminate\Support\NodePackageManagers\Npm;
 use Illuminate\Support\ServiceProvider;
 use Spatie\MediaLibrary\MediaCollections\Events\MediaHasBeenAddedEvent;
 
@@ -13,7 +16,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // `artisan dev` appelle `yarn dlx`, absent de Yarn 1 : on passe par npx
+        $this->app->bind(NodePackageManager::class, fn () => new NodePackageManager(new Npm));
     }
 
     /**
@@ -24,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
         // Stocke les dimensions des images à l'upload pour réserver l'espace
         // côté front (lazy-load sans casser la mesure du scroll).
         Event::listen(MediaHasBeenAddedEvent::class, function (MediaHasBeenAddedEvent $event): void {
-            \App\Support\MediaDimensions::store($event->media);
+            MediaDimensions::store($event->media);
         });
     }
 }

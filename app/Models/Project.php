@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -85,7 +86,7 @@ class Project extends Model implements HasMedia
     /**
      * Médias formatés pour le front : type (image/vidéo) + URLs.
      */
-    public function frontMedia(): \Illuminate\Support\Collection
+    public function frontMedia(): Collection
     {
         return $this->getMedia()->map(function (Media $media) {
             $isImage = str_starts_with((string) $media->mime_type, 'image/');
