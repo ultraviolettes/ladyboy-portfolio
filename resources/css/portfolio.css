@@ -319,6 +319,15 @@ main::after {
         font-size: 2rem;
     }
 
+    /* Les 4 liens doivent tenir à l'écran sur un petit iPhone */
+    .menu-panel__nav {
+        gap: 1rem;
+    }
+
+    .menu-panel__nav img {
+        max-height: 7vh;
+    }
+
     .menu-panel__nav a {
         font-size: 1.2rem;
     }

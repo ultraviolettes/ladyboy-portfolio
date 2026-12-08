@@ -52,6 +52,7 @@
             <img src="{{ Vite::asset('resources/img/about.png') }}" alt="Ladyboy Studio — about"/>
         </div>
         <div class="menu-panel__nav">
+            <div><a href="https://shop.ladyboy.studio" target="_blank"><img src="{{ Vite::asset('resources/img/shop.png') }}" alt="Shop" /></a></div>
             <div><a href="mailto:hello@ladyboy.studio"><img src="{{ Vite::asset('resources/img/contact.png') }}" alt="" /></a></div>
             <div><a href="https://www.instagram.com/ladyboyentertainment" target="_blank"><img src="{{ Vite::asset('resources/img/insta.png') }}" alt="" /></a></div>
             <div><a href="https://www.behance.net/ladyboystudio" target="_blank"><img src="{{ Vite::asset('resources/img/behance.png') }}" alt="" /></a></div>

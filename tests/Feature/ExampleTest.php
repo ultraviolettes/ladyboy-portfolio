@@ -15,3 +15,8 @@ it('propose les projets et la boutique sur la page d\'accueil', function () {
         ->assertSee('href="' . route('portfolio') . '"', false)
         ->assertSee('href="https://shop.ladyboy.studio"', false);
 });
+
+it('propose la boutique dans le menu du portfolio', function () {
+    $this->get(route('portfolio'))
+        ->assertSee('href="https://shop.ladyboy.studio"', false);
+});
