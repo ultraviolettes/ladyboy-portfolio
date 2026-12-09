@@ -14,3 +14,12 @@ it('accepte une vidéo de plus de 12 Mo', function () {
 
     expect($paths)->toHaveCount(1);
 });
+
+it('range les envois temporaires hors du dossier public', function () {
+    config(['filesystems.default' => 'public']); // comme en prod
+
+    // Même choix que FileUploadConfiguration::disk() hors tests (en test, Livewire force un faux disque)
+    $disk = config('livewire.temporary_file_upload.disk') ?: config('filesystems.default');
+
+    expect(Storage::disk($disk)->path('livewire-tmp'))->toStartWith(storage_path('app/private'));
+});
